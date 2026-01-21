@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Employee Management System</title>
+<style>
+body { font-family: Arial; background: #f4f4f4; }
+table { width: 80%; margin: auto; border-collapse: collapse; }
+th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+th { background: #333; color: white; }
+a { text-decoration: none; padding: 6px 10px; }
+.btn { background: green; color: white; }
+.del { background: red; color: white; }
+.view { background: #555; color: white; }
+</style>
+</head>
+<body>
+
+
+<h2 align="center">Active Employees</h2>
+
+
+<div align="center">
+<a href="/add" class="btn">Add Employee</a>
+</div>
+
+
+<br>
+
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Actions</th>
+</tr>
+
+
+<tr th:each="emp : ${employees}">
+<td th:text="${emp.id}"></td>
+<td th:text="${emp.name}"></td>
+<td th:text="${emp.email}"></td>
+<td th:text="${emp.department}"></td>
+<td th:text="${emp.salary}"></td>
+<td>
+<a th:href="@{'/edit/' + ${emp.id}}" class="btn">Edit</a>
+<a th:href="@{'/delete/' + ${emp.id}}" class="del">Delete</a>
+</td>
+</tr>
+</table>
+
+
+</body>
+</html>
