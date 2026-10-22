@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Edit Employee</title>
+</head>
+<body>
+
+
+<h2 align="center">Edit Employee</h2>
+
+
+<form th:action="@{'/update/' + ${employee.id}}" th:object="${employee}" method="post" align="center">
+
+
+<p>Name: <input type="text" th:field="*{name}" required></p>
+<p>Department: <input type="text" th:field="*{department}" required></p>
+<p>Salary: <input type="number" th:field="*{salary}" required></p>
+
+
+<button type="submit">Update</button>
+</form>
+
+
+</body>
+</html>
